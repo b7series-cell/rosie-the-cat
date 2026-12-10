@@ -3284,6 +3284,51 @@ a.ic-cell:hover { box-shadow: inset 0 0 0 1px var(--line-strong); }
 }
 
 </style>
+<style>/* css/animate.css */
+/* Rosie page animations. Everything here is off under prefers-reduced-motion, and nothing is hidden
+   unless js/animate.js has run (html.rv-on), so the page reads fine without JS. */
+@media (prefers-reduced-motion: no-preference) {
+  /* hero photo: a slow settle on load, then a gentle parallax as you scroll (--py from animate.js) */
+  .hero__stage { overflow: hidden; }
+  .hero__stage > picture { transform: translate3d(0, var(--py, 0px), 0) scale(1.08); will-change: transform;
+    animation: rv-settle 1.8s cubic-bezier(.22, 1, .36, 1) both; }
+  @keyframes rv-settle { from { transform: translate3d(0, var(--py, 0px), 0) scale(1.2); filter: saturate(.6) brightness(1.06); } }
+
+  /* scroll reveal: headings, fact rows, photos and the closing call rise and fade in, staggered */
+  html.rv-on .rv { opacity: 0; transform: translate3d(0, 28px, 0);
+    transition: opacity .8s cubic-bezier(.22, 1, .36, 1), transform .8s cubic-bezier(.22, 1, .36, 1);
+    transition-delay: calc(var(--i, 0) * 90ms); }
+  html.rv-on .rv.pic { transform: translate3d(0, 36px, 0) scale(.96); }
+  html.rv-on .rv.is-in { opacity: 1; transform: none; }
+  /* once revealed, hand transform back to the kit's hover lift */
+  html.rv-on .rv.is-done { transition: box-shadow .3s ease, translate .3s cubic-bezier(.22, 1, .36, 1); transition-delay: 0s; }
+
+  /* desk band: the three desk photos tilt in like prints dropped on a desk */
+  html.rv-on #desk .rv.pic:nth-child(1) { transform: translate3d(-30px, 30px, 0) rotate(-3deg); }
+  html.rv-on #desk .rv.pic:nth-child(3) { transform: translate3d(30px, 30px, 0) rotate(3deg); }
+  html.rv-on #desk .rv.pic.is-in { transform: none; }
+
+  /* photo hover: a soft lift and shadow (pointer only) */
+  @media (hover: hover) and (pointer: fine) {
+    .pic { transition: box-shadow .3s ease, translate .3s cubic-bezier(.22, 1, .36, 1); }
+    .pic:hover { translate: 0 -4px; box-shadow: 0 14px 30px -14px rgb(0 0 0 / .35); }
+  }
+
+  /* the logo mark gives a little tail flick now and then */
+  .nav__logo .mark { transform-origin: 20% 80%; animation: rv-flick 7s ease-in-out 2.5s infinite; }
+  @keyframes rv-flick { 0%, 88%, 100% { transform: none; } 91% { transform: rotate(-10deg); } 94% { transform: rotate(7deg); } 97% { transform: rotate(-3deg); } }
+
+  /* viewer: opens with a fade and a small zoom; each new photo fades in */
+  dialog.viewer[open] { animation: rv-fade .25s ease both; }
+  dialog.viewer[open]::backdrop { animation: rv-fade .3s ease both; }
+  dialog.viewer[open] .viewer__in { animation: rv-pop .35s cubic-bezier(.22, 1, .36, 1) both; }
+  dialog.viewer img.is-swap { animation: rv-swap .4s cubic-bezier(.22, 1, .36, 1) both; }
+  @keyframes rv-fade { from { opacity: 0; } }
+  @keyframes rv-pop { from { opacity: 0; transform: scale(.94) translateY(12px); } }
+  @keyframes rv-swap { from { opacity: 0; transform: scale(.98); } }
+}
+
+</style>
 <style>
 :root {
   --p-bg: #eeeeeb; --p-surface: #e1e1dd; --p-ink: #1c1d1f; --p-muted: #5c5e62;
@@ -4998,6 +5043,48 @@ if (dlg && links.length && typeof dlg.showModal === 'function') {
   });
   dlg.addEventListener('click', e => { if (e.target === dlg) dlg.close(); });
   dlg.addEventListener('close', () => { if (opener) opener.focus(); });
+}
+
+</script>
+<script type="module">
+// Rosie page animations: scroll reveal, hero parallax, viewer photo swap. Does nothing under reduced motion.
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+if (!reduce && 'IntersectionObserver' in window) {
+  const groups = [
+    ...document.querySelectorAll('main .section-head, .closing__cta'),
+    ...document.querySelectorAll('.rows'),
+    ...document.querySelectorAll('main .grid:has(> a.pic)'),
+  ];
+  const items = [];
+  for (const g of groups) {
+    const kids = g.matches('.rows, .grid') ? [...g.children].filter(k => k.matches('li, a.pic')) : [g];
+    kids.forEach((k, i) => { k.classList.add('rv'); k.style.setProperty('--i', Math.min(i, 7)); items.push(k); });
+  }
+  const done = el => el.addEventListener('transitionend', e => {
+    if (e.target === el && e.propertyName === 'transform') el.classList.add('is-done');
+  }, { once: false });
+  const io = new IntersectionObserver(es => es.forEach(e => {
+    if (e.isIntersecting) { e.target.classList.add('is-in'); done(e.target); io.unobserve(e.target); }
+  }), { rootMargin: '0px 0px -8% 0px', threshold: 0.12 });
+  // anything already on screen shows at once; the rest waits for the scroll
+  document.documentElement.classList.add('rv-on');
+  items.forEach(el => io.observe(el));
+  // safety: if something never intersects (print, odd viewers), show it after a while
+  setTimeout(() => items.forEach(el => { if (!el.classList.contains('is-in')) { const r = el.getBoundingClientRect(); if (r.top < innerHeight) el.classList.add('is-in'); } }), 2500);
+
+  // hero parallax: the photo drifts down a little as you scroll, never past the 8% zoom margin
+  const pic = document.querySelector('.hero__stage > picture');
+  if (pic) {
+    let ticking = false;
+    const run = () => { ticking = false; const max = pic.offsetHeight * 0.035; pic.style.setProperty('--py', Math.min(scrollY * 0.1, max).toFixed(1) + 'px'); };
+    addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(run); } }, { passive: true });
+  }
+
+  // viewer: replay a short fade each time the photo changes
+  const vimg = document.querySelector('#viewer img');
+  if (vimg) new MutationObserver(() => {
+    vimg.classList.remove('is-swap'); void vimg.offsetWidth; vimg.classList.add('is-swap');
+  }).observe(vimg, { attributes: true, attributeFilter: ['src'] });
 }
 
 </script>

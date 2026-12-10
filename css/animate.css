@@ -1,0 +1,42 @@
+/* Rosie page animations. Everything here is off under prefers-reduced-motion, and nothing is hidden
+   unless js/animate.js has run (html.rv-on), so the page reads fine without JS. */
+@media (prefers-reduced-motion: no-preference) {
+  /* hero photo: a slow settle on load, then a gentle parallax as you scroll (--py from animate.js) */
+  .hero__stage { overflow: hidden; }
+  .hero__stage > picture { transform: translate3d(0, var(--py, 0px), 0) scale(1.08); will-change: transform;
+    animation: rv-settle 1.8s cubic-bezier(.22, 1, .36, 1) both; }
+  @keyframes rv-settle { from { transform: translate3d(0, var(--py, 0px), 0) scale(1.2); filter: saturate(.6) brightness(1.06); } }
+
+  /* scroll reveal: headings, fact rows, photos and the closing call rise and fade in, staggered */
+  html.rv-on .rv { opacity: 0; transform: translate3d(0, 28px, 0);
+    transition: opacity .8s cubic-bezier(.22, 1, .36, 1), transform .8s cubic-bezier(.22, 1, .36, 1);
+    transition-delay: calc(var(--i, 0) * 90ms); }
+  html.rv-on .rv.pic { transform: translate3d(0, 36px, 0) scale(.96); }
+  html.rv-on .rv.is-in { opacity: 1; transform: none; }
+  /* once revealed, hand transform back to the kit's hover lift */
+  html.rv-on .rv.is-done { transition: box-shadow .3s ease, translate .3s cubic-bezier(.22, 1, .36, 1); transition-delay: 0s; }
+
+  /* desk band: the three desk photos tilt in like prints dropped on a desk */
+  html.rv-on #desk .rv.pic:nth-child(1) { transform: translate3d(-30px, 30px, 0) rotate(-3deg); }
+  html.rv-on #desk .rv.pic:nth-child(3) { transform: translate3d(30px, 30px, 0) rotate(3deg); }
+  html.rv-on #desk .rv.pic.is-in { transform: none; }
+
+  /* photo hover: a soft lift and shadow (pointer only) */
+  @media (hover: hover) and (pointer: fine) {
+    .pic { transition: box-shadow .3s ease, translate .3s cubic-bezier(.22, 1, .36, 1); }
+    .pic:hover { translate: 0 -4px; box-shadow: 0 14px 30px -14px rgb(0 0 0 / .35); }
+  }
+
+  /* the logo mark gives a little tail flick now and then */
+  .nav__logo .mark { transform-origin: 20% 80%; animation: rv-flick 7s ease-in-out 2.5s infinite; }
+  @keyframes rv-flick { 0%, 88%, 100% { transform: none; } 91% { transform: rotate(-10deg); } 94% { transform: rotate(7deg); } 97% { transform: rotate(-3deg); } }
+
+  /* viewer: opens with a fade and a small zoom; each new photo fades in */
+  dialog.viewer[open] { animation: rv-fade .25s ease both; }
+  dialog.viewer[open]::backdrop { animation: rv-fade .3s ease both; }
+  dialog.viewer[open] .viewer__in { animation: rv-pop .35s cubic-bezier(.22, 1, .36, 1) both; }
+  dialog.viewer img.is-swap { animation: rv-swap .4s cubic-bezier(.22, 1, .36, 1) both; }
+  @keyframes rv-fade { from { opacity: 0; } }
+  @keyframes rv-pop { from { opacity: 0; transform: scale(.94) translateY(12px); } }
+  @keyframes rv-swap { from { opacity: 0; transform: scale(.98); } }
+}
