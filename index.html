@@ -113,6 +113,17 @@
     #naps .grid > .pic { grid-column: 1 / -1; aspect-ratio: 4 / 3; }
     .hero--product .hero__stage { aspect-ratio: 1 / 1; }
   }
+  .snowey { align-items: center; }
+  .snowey__film { position: relative; margin: 0; border-radius: var(--r-lg); overflow: hidden; aspect-ratio: 1 / 1; background: var(--surface, #e1e1dd); }
+  .snowey__film video { display: block; width: 100%; height: 100%; object-fit: cover; }
+  html .snowey__film > .btn.snowey__toggle { position: absolute; z-index: 2; right: var(--s-4); bottom: var(--s-4); min-height: 44px; background: color-mix(in oklab, var(--bg) 88%, transparent); backdrop-filter: blur(6px); }
+  .snowey__steps { list-style: none; margin: var(--s-6) 0 0; padding: 0; display: grid; gap: var(--s-4); }
+  .snowey__steps li { display: grid; grid-template-columns: 88px 1fr; gap: var(--s-4); align-items: center; padding-top: var(--s-4); border-top: 1px solid color-mix(in oklab, var(--ink) 14%, transparent); }
+  .snowey__steps img { width: 88px; height: 88px; object-fit: cover; border-radius: var(--r-md, 12px); display: block; }
+  .snowey__steps strong { display: block; font-weight: 600; }
+  .snowey__steps span { color: var(--muted, #5c5e62); }
+  .snowey__steps strong { color: var(--ink); }
+  @media (max-width: 1023px) { .snowey__film, .snowey__story { grid-column: 1 / -1; } .snowey__film { max-width: 560px; } }
 </style>
 </head>
 <body>
@@ -152,6 +163,7 @@
       </div>
       <div class="nav__item"><a class="nav__link" href="#naps">Naps</a></div>
       <div class="nav__item"><a class="nav__link" href="#desk">Desk duty</a></div>
+      <div class="nav__item"><a class="nav__link" href="#snowey">Snowey</a></div>
     </nav>
     <div class="nav__actions">
       <a class="btn btn--primary" href="#photos" data-open-viewer="">See Rosie's photos</a>
@@ -225,6 +237,30 @@
     </div>
   </section>
 
+  <section class="section" id="snowey" aria-labelledby="snowey-h">
+    <div class="wrap">
+      <div class="grid snowey">
+        <figure class="snowey__film span-7">
+          <video muted loop playsinline preload="metadata" width="540" height="540" poster="images/snowey/poster.jpg" aria-label="Video: Rosie stands up against the wooden post and swats at Snowey, who hisses back from the top">
+            <source src="media/rosie-snowey.mp4" type="video/mp4">
+          </video>
+          <button class="snowey__toggle btn btn--secondary" type="button" aria-pressed="false">Play</button>
+        </figure>
+        <div class="snowey__story span-5">
+          <div class="section-head">
+            <h2 id="snowey-h">Rosie picking on Snowey</h2>
+            <p>Snowey, the pale long-haired cat of the house, likes the top of the wooden post by the door. Rosie does not agree. Ten seconds, no sound, on a loop.</p>
+          </div>
+          <ol class="snowey__steps">
+            <li><img src="images/snowey/stare-sm.jpg" width="270" height="270" alt="Rosie looking up at Snowey on top of the post" loading="lazy"><span><strong>The stare-down</strong>Rosie sizes up the post from below.</span></li>
+            <li><img src="images/snowey/swat-sm.jpg" width="270" height="270" alt="Rosie on her back legs, swatting up at Snowey" loading="lazy"><span><strong>The swat</strong>Up on her back legs, paws first.</span></li>
+            <li><img src="images/snowey/hiss-sm.jpg" width="270" height="270" alt="Snowey hissing down at Rosie" loading="lazy"><span><strong>Snowey objects</strong>Loudly, from the high ground.</span></li>
+          </ol>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <section class="section" id="photos" aria-labelledby="photos-h">
     <div class="wrap">
       <div class="section-head section-head--row">
@@ -260,7 +296,7 @@
           <p class="footer__lede">A small page about one fluffy cat.</p>
         </div>
         <div class="span-2 footer__col"><h3>Rosie</h3><ul><li><a href="#rosie">The cat</a></li><li><a href="#naps">Naps</a></li></ul></div>
-        <div class="span-2 footer__col"><h3>Work</h3><ul><li><a href="#desk">Desk duty</a></li></ul></div>
+        <div class="span-2 footer__col"><h3>Work</h3><ul><li><a href="#desk">Desk duty</a></li><li><a href="#snowey">Picking on Snowey</a></li></ul></div>
         <div class="span-2 footer__col"><h3>Photos</h3><ul><li><a href="#photos">All photos</a></li></ul></div>
         <div class="span-2 footer__col"><h3>Page</h3><ul><li><a href="#top">Back to top</a></li></ul></div>
       </div>
@@ -288,5 +324,6 @@
 <script type="module" src="assets/layout/layout.js"></script>
 <script type="module" src="js/viewer.js"></script>
 <script type="module" src="js/animate.js"></script>
+<script type="module" src="js/snowey.js"></script>
 </body>
 </html>

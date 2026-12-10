@@ -16,6 +16,9 @@
   /* once revealed, hand transform back to the kit's hover lift */
   html.rv-on .rv.is-done { transition: box-shadow .3s ease, translate .3s cubic-bezier(.22, 1, .36, 1); transition-delay: 0s; }
 
+  /* the sideways start of the desk prints must never widen the page */
+  #desk { overflow-x: clip; }
+
   /* desk band: the three desk photos tilt in like prints dropped on a desk */
   html.rv-on #desk .rv.pic:nth-child(1) { transform: translate3d(-30px, 30px, 0) rotate(-3deg); }
   html.rv-on #desk .rv.pic:nth-child(3) { transform: translate3d(30px, 30px, 0) rotate(3deg); }

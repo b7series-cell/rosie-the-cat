@@ -3,12 +3,12 @@ const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 if (!reduce && 'IntersectionObserver' in window) {
   const groups = [
     ...document.querySelectorAll('main .section-head, .closing__cta'),
-    ...document.querySelectorAll('.rows'),
+    ...document.querySelectorAll('.rows, .snowey__steps, .snowey__film'),
     ...document.querySelectorAll('main .grid:has(> a.pic)'),
   ];
   const items = [];
   for (const g of groups) {
-    const kids = g.matches('.rows, .grid') ? [...g.children].filter(k => k.matches('li, a.pic')) : [g];
+    const kids = g.matches('.rows, .grid, .snowey__steps') ? [...g.children].filter(k => k.matches('li, a.pic')) : [g];
     kids.forEach((k, i) => { k.classList.add('rv'); k.style.setProperty('--i', Math.min(i, 7)); items.push(k); });
   }
   const done = el => el.addEventListener('transitionend', e => {
