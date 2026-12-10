@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rosie, the tortoiseshell: field notes on one cat</title>
+<meta name="claude:search" content="Rosie, a long-haired tortoiseshell cat, as a one-page website styled like a field guide: deep green, cream serif headings, true-colour photos. Visitors read field notes on her coat and habits and browse an album of sixteen photos. A pet photo site or cat profile page.">
+<meta name="description" content="Field notes and sixteen photos of Rosie, a long-haired black and orange cat who naps on the bed and supervises the desk.">
+<meta name="theme-color" content="#0f2a1f">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Prata&family=Manrope:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<script>document.documentElement.classList.add('js');</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="nav">
+  <div class="container nav__inner">
+    <a class="wordmark" href="#top" aria-label="Rosie, back to the top">Rosie</a>
+    <nav aria-label="Sections">
+      <ul class="nav__links">
+        <li><a href="#notes">Field notes</a></li>
+        <li><a href="#naps">Naps</a></li>
+        <li><a href="#desk">Desk</a></li>
+        <li><a href="#album">Album</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <section class="hero" id="top" aria-labelledby="hero-title">
+    <figure class="hero__photo" data-slot="hero" data-alt="Rosie stretched out on the bed, landscape, the left third calm for the headline">
+      <img src="images/hero-full-stretch.jpg" width="1536" height="720" alt="Rosie lying back against the pillow on a blue quilt, one paw raised" fetchpriority="high">
+    </figure>
+    <div class="hero__scrim" aria-hidden="true"></div>
+    <div class="container hero__plate">
+      <h1 id="hero-title">Rosie, the tortoiseshell.</h1>
+      <p class="lead">Long-haired, black and orange, one orange stripe down her nose.</p>
+      <div class="actions">
+        <a class="btn btn--primary" href="#album">See all sixteen photos</a>
+        <a class="btn btn--secondary" href="#notes">Read the field notes</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="notes" id="notes" aria-labelledby="notes-title">
+    <div class="container">
+      <div class="head-split">
+        <h2 id="notes-title">Field notes on one cat.</h2>
+        <p class="lead">What to look for if you meet her.</p>
+      </div>
+      <dl class="index">
+        <div class="index__row"><dt>Coat</dt><dd class="index__kind">Tortoiseshell</dd><dd>Long, soft and on every jumper you own.</dd></div>
+        <div class="index__row"><dt>Face</dt><dd class="index__kind">Half black, half orange</dd><dd>One orange stripe runs down the middle of her nose.</dd></div>
+        <div class="index__row"><dt>Eyes</dt><dd class="index__kind">Amber</dd><dd>Half closed, mostly.</dd></div>
+        <div class="index__row"><dt>Collar</dt><dd class="index__kind">Gold</dd><dd>With her name on it.</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <section class="split split--naps" id="naps" aria-labelledby="naps-title">
+    <div class="container split__grid">
+      <figure class="split__photo">
+        <div class="photo photo--tall" data-slot="naps" data-alt="Rosie lying against the pillows, portrait">
+          <img src="images/pillow-queen.jpg" width="750" height="1000" alt="Rosie lying against the pillows with her tail curled round" loading="lazy">
+        </div>
+        <figcaption>The pillow, claimed.</figcaption>
+      </figure>
+      <div class="split__text">
+        <h2 id="naps-title">Where she sleeps.</h2>
+        <p class="lead">The bed is hers. You may use the edge.</p>
+        <dl class="facts">
+          <div><dt>The pillow</dt><dd>Tail curled round, eyes on the door.</dd></div>
+          <div><dt>The blanket</dt><dd>Tucked under it up to her chin.</dd></div>
+          <div><dt>The middle</dt><dd>Belly up, gold collar showing.</dd></div>
+        </dl>
+      </div>
+    </div>
+  </section>
+
+  <section class="band band--cream" aria-label="How she meets people">
+    <div class="container">
+      <p class="statement">She greets you at the door, inspects your shoes and decides from there.</p>
+    </div>
+  </section>
+
+  <section class="split split--desk" id="desk" aria-labelledby="desk-title">
+    <div class="container split__grid">
+      <div class="split__text">
+        <h2 id="desk-title">Desk duty, three screens.</h2>
+        <p class="lead">She sits between the keyboard and the monitors and watches the charts move.</p>
+        <p><a class="link" href="images/paws-on-the-desk.jpg">Paws on the desk, the close-up</a></p>
+      </div>
+      <figure class="split__photo">
+        <div class="photo photo--wide" data-slot="desk" data-alt="Rosie on the desk in front of the monitors, cropped wide">
+          <img src="images/desk-supervisor.jpg" width="750" height="1000" alt="Rosie sitting on the desk in front of the monitors" loading="lazy">
+        </div>
+        <figcaption>On the desk, in front of the monitors.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="album" id="album" aria-labelledby="album-title">
+    <div class="container album__grid">
+      <div class="album__list">
+        <h2 id="album-title">The whole album.</h2>
+        <p class="lead">Sixteen photos, June to November 2026.</p>
+        <ol class="album__rows">
+          <li><a href="images/pillow-queen.jpg" data-photo="images/pillow-queen.jpg" data-alt="Rosie lying against the pillows with her tail curled round"><img src="images/thumbs/pillow-queen.jpg" width="390" height="520" alt="" loading="lazy"><span class="album__name">Pillow queen</span><span class="album__where">The bed</span></a></li>
+          <li><a href="images/full-stretch.jpg" data-photo="images/full-stretch.jpg" data-alt="Rosie stretched out on a blue quilted blanket on the bed"><img src="images/thumbs/full-stretch.jpg" width="390" height="520" alt="" loading="lazy"><span class="album__name">Full stretch</span><span class="album__where">The bed</span></a></li>
+          <li><a href="images/belly-up-royalty.jpg" data-photo="images/belly-up-royalty.jpg" data-alt="Rosie on her back on the bed with her gold collar showing" aria-current="true"><img src="images/thumbs/belly-up-royalty.jpg" width="390" height="520" alt="" loading="lazy"><span class="album__name">Belly up</span><span class="album__where">The bed</span></a></li>
+          <li><a href="images/blanket-burrito.jpg" data-photo="images/blanket-burrito.jpg" data-alt="Rosie tucked under a blue blanket up to her chin"><img src="images/thumbs/blanket-burrito.jpg" width="390" height="520" alt="" loading="lazy"><span class="album__name">Blanket burrito</span><span class="album__where">Under the blanket</span></a></li>
+          <li><a href="images/peeking-from-covers.jpg" data-photo="images/peeking-from-covers.jpg" data-alt="Rosie peeking out from under a blue blanket"><img src="images/thumbs/peeking-from-covers.jpg" width="390" height="520" alt="" loading="lazy"><span class="album__name">Peeking out</span><span class="album__where">Under the blanket</span></a></li>
+          <li><a href="images/sleepy-face.jpg" data-photo="images/sleepy-face.jpg" data-alt="Rosie with sleepy eyes over the edge of the blanket"><img src="images/thumbs/sleepy-face.jpg" width="390" height="520" alt="" loading="lazy"><span class="album__name">Sleepy face</span><span class="album__where">The bed</span></a></li>
+          <li><a href="images/close-up-snooze.jpg" data-photo="images/close-up-snooze.jpg" data-alt="A close-up of Rosie's face, eyes shut"><img src="images/thumbs/close-up-snooze.jpg" width="390" height="520" alt="" loading="lazy"><span class="album__name">Close-up snooze</span><span class="album__where">The bed</span></a></li>
+          <li><a href="images/fluffy-loaf.jpg" data-photo="images/fluffy-loaf.jpg" data-alt="Rosie curled up in a fluffy loaf shape"><img src="images/thumbs/fluffy-loaf.jpg" width="390" height="520" alt="" loading="lazy"><span class="album__name">Fluffy loaf</span><span class="album__where">Curled up</span></a></li>
+          <li><a href="images/desk-supervisor.jpg" data-photo="images/desk-supervisor.jpg" data-alt="Rosie sitting on the desk in front of the monitors"><img src="images/thumbs/desk-supervisor.jpg" width="390" height="520" alt="" loading="lazy"><span class="album__name">Desk supervisor</span><span class="album__where">The desk</span></a></li>
+          <li><a href="images/paws-on-the-desk.jpg" data-photo="images/paws-on-the-desk.jpg" data-alt="Rosie with her front paws on the edge of the desk"><img src="images/thumbs/paws-on-the-desk.jpg" width="390" height="520" alt="" loading="lazy"><span class="album__name">Paws on the desk</span><span class="album__where">The desk</span></a></li>
+          <li><a href="images/serious-stare.jpg" data-photo="images/serious-stare.jpg" data-alt="Rosie staring into the camera with the screens behind her"><img src="images/thumbs/serious-stare.jpg" width="390" height="520" alt="" loading="lazy"><span class="album__name">Serious stare</span><span class="album__where">The desk</span></a></li>
+          <li><a href="images/if-it-fits.jpg" data-photo="images/if-it-fits.jpg" data-alt="Rosie sitting inside a cardboard box on a white blanket"><img src="images/thumbs/if-it-fits.jpg" width="390" height="520" alt="" loading="lazy"><span class="album__name">If it fits</span><span class="album__where">A cardboard box</span></a></li>
+          <li><a href="images/window-pose.jpg" data-photo="images/window-pose.jpg" data-alt="Rosie standing on the arm of a grey couch by the window"><img src="images/thumbs/window-pose.jpg" width="390" height="520" alt="" loading="lazy"><span class="album__name">Window pose</span><span class="album__where">The couch</span></a></li>
+          <li><a href="images/poolside-lounging.jpg" data-photo="images/poolside-lounging.jpg" data-alt="Rosie lounging by the window with the pool outside"><img src="images/thumbs/poolside-lounging.jpg" width="390" height="520" alt="" loading="lazy"><span class="album__name">Poolside</span><span class="album__where">By the window</span></a></li>
+          <li><a href="images/standing-at-the-door.jpg" data-photo="images/standing-at-the-door.jpg" data-alt="Rosie standing on her back legs at the glass door"><img src="images/thumbs/standing-at-the-door.jpg" width="390" height="520" alt="" loading="lazy"><span class="album__name">At the door</span><span class="album__where">The glass door</span></a></li>
+          <li><a href="images/rosie-and-buddy.jpg" data-photo="images/rosie-and-buddy.jpg" data-alt="Rosie on the bed beside a pale long-haired cat"><img src="images/thumbs/rosie-and-buddy.jpg" width="390" height="520" alt="" loading="lazy"><span class="album__name">Company</span><span class="album__where">The bed</span></a></li>
+        </ol>
+      </div>
+      <figure class="album__plate" aria-live="polite">
+        <div class="photo photo--plate" data-slot="album" data-alt="The photo picked from the list">
+          <img src="images/belly-up-royalty.jpg" width="750" height="1000" alt="Rosie on her back on the bed with her gold collar showing" loading="lazy">
+        </div>
+        <figcaption class="album__caption">Belly up</figcaption>
+      </figure>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="container">
+    <p class="foot__mast" aria-hidden="true">Rosie</p>
+    <div class="foot__row">
+      <ul class="foot__links">
+        <li><a href="#notes">Field notes</a></li>
+        <li><a href="#naps">Naps</a></li>
+        <li><a href="#desk">Desk duty</a></li>
+        <li><a href="#album">The album</a></li>
+      </ul>
+      <p class="foot__legal">A small page about one long-haired tortoiseshell. Photos from her own household, 2026.</p>
+    </div>
+  </div>
+</footer>
+
+<script src="album.js" defer></script>
+<script>window.hallmarkSlots = (m) => { for (const [k, v] of Object.entries(m)) { const s = document.querySelector(`[data-slot="${k}"]`); if (!s) continue; const im = new Image(); im.src = typeof v === 'string' ? v : v.src; im.alt = (typeof v === 'object' && v.alt) || s.dataset.alt || ''; s.querySelectorAll(':scope > img').forEach((o) => o.remove()); s.prepend(im); } };
+document.querySelectorAll('[data-slot] img').forEach((i) => { if (i.complete && !i.naturalWidth) i.remove(); else i.addEventListener('error', () => i.remove(), { once: true }); });</script>
+</body>
+</html>

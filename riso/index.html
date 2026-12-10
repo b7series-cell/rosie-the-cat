@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rosie, in two drums: a tortoiseshell cat printed blue and pink</title>
+<meta name="claude:search" content="Rosie, a long-haired tortoiseshell cat, as a one-page website styled like a two-colour risograph print run in blue and pink. Visitors see her photos as duotone prints, the colour separations, a job sheet and a sideways rail of sixteen prints. A pet photo site or zine-style gallery.">
+<meta name="description" content="Sixteen photos of Rosie, a long-haired black and orange cat, pulled as two-colour risograph prints.">
+<meta name="theme-color" content="#f8f5ee">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://api.fontshare.com/v2/css?f[]=cabinet-grotesk@800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Literata:opsz,wght@7..72,400;7..72,500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<script>document.documentElement.classList.add('js');</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="top" data-top>
+  <p class="banner"><a href="#prints">Sixteen prints, June to November 2026</a></p>
+  <div class="bar">
+    <div class="container bar__inner">
+      <a class="wordmark" href="#hero" aria-label="Rosie, back to the top">Rosie</a>
+      <nav aria-label="Sections">
+        <ul class="bar__links">
+          <li><a href="#plates">Separations</a></li>
+          <li><a href="#sheet">The job sheet</a></li>
+          <li><a href="#prints">Prints</a></li>
+        </ul>
+      </nav>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+  <section class="hero" id="hero" aria-labelledby="hero-title">
+    <div class="hero__pair grained">
+      <div class="hero__photo" data-slot="hero-left" data-alt="Rosie's face, close, staring into the camera">
+        <img src="images/serious-stare.jpg" width="750" height="1000" alt="Rosie staring into the camera" fetchpriority="high">
+      </div>
+      <div class="hero__photo" data-slot="hero-right" data-alt="Rosie tucked under a blanket up to her chin">
+        <img src="images/blanket-burrito.jpg" width="750" height="1000" alt="Rosie tucked under a blanket up to her chin" fetchpriority="high">
+      </div>
+    </div>
+    <div class="container hero__wrap">
+      <div class="hero__plate">
+        <h1 id="hero-title"><span class="misreg" data-text="Rosie,">Rosie,</span> in two drums.</h1>
+        <p class="lead">Black and orange in life. Blue and pink on paper.</p>
+        <div class="actions">
+          <a class="btn btn--primary" href="#prints">Browse the prints</a>
+          <a class="btn btn--secondary" href="#plates">See the separations</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="statement-wrap" aria-label="Rosie, described">
+    <div class="container">
+      <p class="statement">Long fur, amber eyes and one orange stripe straight down her nose.</p>
+    </div>
+  </section>
+
+  <section class="plates" id="plates" aria-labelledby="plates-title">
+    <div class="container">
+      <div class="head-split">
+        <h2 id="plates-title">One cat, two passes.</h2>
+        <p class="lead">Each colour has its own drum. Where the pink lands on the blue, purple prints for free.</p>
+      </div>
+      <ol class="plates__row">
+        <li>
+          <div class="plate plate--blue" data-slot="plate-blue" data-alt="Rosie by the window, for the blue separation">
+            <img src="images/window-pose.jpg" width="750" height="1000" alt="Rosie on the couch arm by the window, printed in blue only" loading="lazy">
+          </div>
+          <h3>The blue drum</h3>
+          <p>Her outline and every whisker.</p>
+        </li>
+        <li>
+          <div class="plate plate--pink" data-slot="plate-pink" data-alt="The same photo, for the pink separation">
+            <img src="images/window-pose.jpg" width="750" height="1000" alt="The same photo printed in pink only" loading="lazy">
+          </div>
+          <h3>The pink drum</h3>
+          <p>The fill, laid down second.</p>
+        </li>
+        <li>
+          <div class="plate plate--sheet" aria-label="The same photo with both colours printed" role="img">
+            <div class="plate__layer plate__layer--pink" aria-hidden="true"><img src="images/window-pose.jpg" width="750" height="1000" alt="" loading="lazy"></div>
+            <div class="plate__layer plate__layer--blue" aria-hidden="true"><img src="images/window-pose.jpg" width="750" height="1000" alt="" loading="lazy"></div>
+          </div>
+          <h3>The sheet</h3>
+          <p>Purple wherever the two cross.</p>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="sheet" id="sheet" aria-labelledby="sheet-title">
+    <div class="container sheet__grid">
+      <h2 id="sheet-title">The job sheet.</h2>
+      <dl class="sheet__rows">
+        <div><dt>Subject</dt><dd>Rosie, a long-haired tortoiseshell</dd></div>
+        <div><dt>Inks</dt><dd>Medium blue, fluorescent pink</dd></div>
+        <div><dt>Shot</dt><dd>At home, June to November 2026</dd></div>
+        <div><dt>Locations</dt><dd>The bed, the desk, a box, the door</dd></div>
+        <div><dt>Prints</dt><dd class="sheet__figure">16</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <section class="prints" id="prints" aria-labelledby="prints-title">
+    <div class="container">
+      <div class="head-split">
+        <h2 id="prints-title">The run, sixteen pulls.</h2>
+        <p class="lead">Scroll sideways. Open any print for the full-colour photo.</p>
+      </div>
+    </div>
+    <ul class="rail" tabindex="0" aria-label="Sixteen prints of Rosie">
+      <li><a href="images/pillow-queen.jpg"><span class="print" data-slot="p1" data-alt="Rosie against the pillows"><img src="images/thumbs/pillow-queen.jpg" width="390" height="520" alt="Rosie lying against the pillows" loading="lazy"></span><span class="print__name">No. 1, pillow queen</span></a></li>
+      <li><a href="images/if-it-fits.jpg"><span class="print" data-slot="p2" data-alt="Rosie in a cardboard box"><img src="images/thumbs/if-it-fits.jpg" width="390" height="520" alt="Rosie sitting inside a cardboard box" loading="lazy"></span><span class="print__name">No. 2, if it fits</span></a></li>
+      <li><a href="images/close-up-snooze.jpg"><span class="print" data-slot="p3" data-alt="Rosie's face, eyes shut"><img src="images/thumbs/close-up-snooze.jpg" width="390" height="520" alt="A close-up of Rosie's face, eyes shut" loading="lazy"></span><span class="print__name">No. 3, close-up snooze</span></a></li>
+      <li><a href="images/desk-supervisor.jpg"><span class="print" data-slot="p4" data-alt="Rosie on the desk"><img src="images/thumbs/desk-supervisor.jpg" width="390" height="520" alt="Rosie sitting on the desk in front of the monitors" loading="lazy"></span><span class="print__name">No. 4, desk supervisor</span></a></li>
+      <li><a href="images/belly-up-royalty.jpg"><span class="print" data-slot="p5" data-alt="Rosie belly up"><img src="images/thumbs/belly-up-royalty.jpg" width="390" height="520" alt="Rosie on her back, gold collar showing" loading="lazy"></span><span class="print__name">No. 5, belly up</span></a></li>
+      <li><a href="images/standing-at-the-door.jpg"><span class="print" data-slot="p6" data-alt="Rosie at the glass door"><img src="images/thumbs/standing-at-the-door.jpg" width="390" height="520" alt="Rosie standing on her back legs at the glass door" loading="lazy"></span><span class="print__name">No. 6, at the door</span></a></li>
+      <li><a href="images/fluffy-loaf.jpg"><span class="print" data-slot="p7" data-alt="Rosie curled up"><img src="images/thumbs/fluffy-loaf.jpg" width="390" height="520" alt="Rosie curled up in a fluffy loaf" loading="lazy"></span><span class="print__name">No. 7, fluffy loaf</span></a></li>
+      <li><a href="images/paws-on-the-desk.jpg"><span class="print" data-slot="p8" data-alt="Rosie's paws on the desk"><img src="images/thumbs/paws-on-the-desk.jpg" width="390" height="520" alt="Rosie with her front paws on the edge of the desk" loading="lazy"></span><span class="print__name">No. 8, paws on the desk</span></a></li>
+      <li><a href="images/peeking-from-covers.jpg"><span class="print" data-slot="p9" data-alt="Rosie under the covers"><img src="images/thumbs/peeking-from-covers.jpg" width="390" height="520" alt="Rosie peeking out from under a blanket" loading="lazy"></span><span class="print__name">No. 9, peeking out</span></a></li>
+      <li><a href="images/poolside-lounging.jpg"><span class="print" data-slot="p10" data-alt="Rosie by the window"><img src="images/thumbs/poolside-lounging.jpg" width="390" height="520" alt="Rosie lounging by the window with the pool outside" loading="lazy"></span><span class="print__name">No. 10, poolside</span></a></li>
+      <li><a href="images/full-stretch.jpg"><span class="print" data-slot="p11" data-alt="Rosie stretched on the bed"><img src="images/thumbs/full-stretch.jpg" width="390" height="520" alt="Rosie stretched out on the quilt" loading="lazy"></span><span class="print__name">No. 11, full stretch</span></a></li>
+      <li><a href="images/sleepy-face.jpg"><span class="print" data-slot="p12" data-alt="Rosie sleepy"><img src="images/thumbs/sleepy-face.jpg" width="390" height="520" alt="Rosie with sleepy eyes over the blanket" loading="lazy"></span><span class="print__name">No. 12, sleepy face</span></a></li>
+      <li><a href="images/rosie-and-buddy.jpg"><span class="print" data-slot="p13" data-alt="Rosie beside a pale cat"><img src="images/thumbs/rosie-and-buddy.jpg" width="390" height="520" alt="Rosie on the bed beside a pale long-haired cat" loading="lazy"></span><span class="print__name">No. 13, company</span></a></li>
+      <li><a href="images/serious-stare.jpg"><span class="print" data-slot="p14" data-alt="Rosie staring"><img src="images/thumbs/serious-stare.jpg" width="390" height="520" alt="Rosie staring into the camera" loading="lazy"></span><span class="print__name">No. 14, serious stare</span></a></li>
+      <li><a href="images/window-pose.jpg"><span class="print" data-slot="p15" data-alt="Rosie by the window"><img src="images/thumbs/window-pose.jpg" width="390" height="520" alt="Rosie on the couch arm by the window" loading="lazy"></span><span class="print__name">No. 15, window pose</span></a></li>
+      <li><a href="images/blanket-burrito.jpg"><span class="print" data-slot="p16" data-alt="Rosie under the blanket"><img src="images/thumbs/blanket-burrito.jpg" width="390" height="520" alt="Rosie tucked under a blanket" loading="lazy"></span><span class="print__name">No. 16, blanket burrito</span></a></li>
+    </ul>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="container foot__inner">
+    <p class="foot__sign">Pulled for Rosie, who did not ask for any of this. <time datetime="2026-12">December 2026</time>.</p>
+    <a class="foot__top" href="#hero">Back to the top</a>
+  </div>
+</footer>
+
+<script src="top.js" defer></script>
+<script>window.hallmarkSlots = (m) => { for (const [k, v] of Object.entries(m)) { const s = document.querySelector(`[data-slot="${k}"]`); if (!s) continue; const im = new Image(); im.src = typeof v === 'string' ? v : v.src; im.alt = (typeof v === 'object' && v.alt) || s.dataset.alt || ''; s.querySelectorAll(':scope > img').forEach((o) => o.remove()); s.prepend(im); } };
+document.querySelectorAll('[data-slot] img').forEach((i) => { if (i.complete && !i.naturalWidth) i.remove(); else i.addEventListener('error', () => i.remove(), { once: true }); });</script>
+</body>
+</html>
