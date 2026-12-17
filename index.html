@@ -124,6 +124,8 @@
   .snowey__steps span { color: var(--muted, #5c5e62); }
   .snowey__steps strong { color: var(--ink); }
   @media (max-width: 1023px) { .snowey__film, .snowey__story { grid-column: 1 / -1; } .snowey__film { max-width: 560px; } }
+  .pilot__next { margin-top: var(--s-8, 64px); }
+  .pilot__next h3 { font-family: var(--font-display, inherit); font-size: clamp(26px, 3vw, 36px); font-weight: 400; margin: 0; }
   .pilot__note { margin: 0; max-width: 40ch; opacity: .8; }
   .pilot__film { position: relative; margin: 0; border-radius: var(--r-lg); overflow: hidden; aspect-ratio: 16 / 9; background: #000; }
   .pilot__film video { display: block; width: 100%; height: 100%; object-fit: cover; }
@@ -253,6 +255,19 @@
       <figure class="pilot__film">
         <video muted loop playsinline preload="metadata" width="1280" height="720" poster="images/jet-poster.jpg" aria-label="Video: fighter jets fly through a sunset, then the camera moves into one cockpit where Rosie sits in a flight helmet">
           <source src="media/rosie-jet.mp4" type="video/mp4">
+        </video>
+        <div class="pilot__bar">
+          <button class="btn btn--secondary pilot__play" type="button" aria-pressed="false">Play</button>
+          <button class="btn btn--secondary pilot__sound" type="button" aria-pressed="false">Sound on</button>
+        </div>
+      </figure>
+      <div class="section-head section-head--row pilot__next">
+        <h3 id="squad-h">Operation Furball</h3>
+        <p class="pilot__note">Another made-up one: Rosie leads the squad, in helmet and headset, then the title card.</p>
+      </div>
+      <figure class="pilot__film">
+        <video muted loop playsinline preload="metadata" width="1280" height="720" poster="images/squad-poster.jpg" aria-label="Video: Rosie in a helmet, headset and vest marked Furball walks toward the camera through a smoky battlefield, then a close-up of her face and the title Operation: Furball">
+          <source src="media/rosie-squad.mp4" type="video/mp4">
         </video>
         <div class="pilot__bar">
           <button class="btn btn--secondary pilot__play" type="button" aria-pressed="false">Play</button>
