@@ -124,6 +124,12 @@
   .snowey__steps span { color: var(--muted, #5c5e62); }
   .snowey__steps strong { color: var(--ink); }
   @media (max-width: 1023px) { .snowey__film, .snowey__story { grid-column: 1 / -1; } .snowey__film { max-width: 560px; } }
+  .pilot__note { margin: 0; max-width: 40ch; opacity: .8; }
+  .pilot__film { position: relative; margin: 0; border-radius: var(--r-lg); overflow: hidden; aspect-ratio: 16 / 9; background: #000; }
+  .pilot__film video { display: block; width: 100%; height: 100%; object-fit: cover; }
+  .pilot__bar { position: absolute; right: var(--s-4); bottom: var(--s-4); display: flex; gap: var(--s-3, 8px); z-index: 2; }
+  @media (max-width: 639px) { .pilot__film { aspect-ratio: auto; overflow: visible; background: none; } .pilot__film video { aspect-ratio: 16 / 9; height: auto; border-radius: var(--r-lg); } .pilot__bar { position: static; margin-top: var(--s-4); } }
+  html .pilot__bar > .btn { min-height: 44px; background: color-mix(in oklab, #fff 86%, transparent); color: #1c1d1f; border-color: transparent; backdrop-filter: blur(6px); }
 </style>
 </head>
 <body>
@@ -163,6 +169,7 @@
       </div>
       <div class="nav__item"><a class="nav__link" href="#naps">Naps</a></div>
       <div class="nav__item"><a class="nav__link" href="#desk">Desk duty</a></div>
+      <div class="nav__item"><a class="nav__link" href="#pilot">Pilot</a></div>
       <div class="nav__item"><a class="nav__link" href="#snowey">Snowey</a></div>
     </nav>
     <div class="nav__actions">
@@ -237,6 +244,24 @@
     </div>
   </section>
 
+  <section class="section ground-inverse" id="pilot" aria-labelledby="pilot-h">
+    <div class="wrap">
+      <div class="section-head section-head--row">
+        <h2 id="pilot-h">Rosie, fighter pilot</h2>
+        <p class="pilot__note">A made-up five-second film: Rosie in the cockpit, above the clouds.</p>
+      </div>
+      <figure class="pilot__film">
+        <video muted loop playsinline preload="metadata" width="1280" height="720" poster="images/jet-poster.jpg" aria-label="Video: fighter jets fly through a sunset, then the camera moves into one cockpit where Rosie sits in a flight helmet">
+          <source src="media/rosie-jet.mp4" type="video/mp4">
+        </video>
+        <div class="pilot__bar">
+          <button class="btn btn--secondary pilot__play" type="button" aria-pressed="false">Play</button>
+          <button class="btn btn--secondary pilot__sound" type="button" aria-pressed="false">Sound on</button>
+        </div>
+      </figure>
+    </div>
+  </section>
+
   <section class="section" id="snowey" aria-labelledby="snowey-h">
     <div class="wrap">
       <div class="grid snowey">
@@ -296,7 +321,7 @@
           <p class="footer__lede">A small page about one fluffy cat.</p>
         </div>
         <div class="span-2 footer__col"><h3>Rosie</h3><ul><li><a href="#rosie">The cat</a></li><li><a href="#naps">Naps</a></li></ul></div>
-        <div class="span-2 footer__col"><h3>Work</h3><ul><li><a href="#desk">Desk duty</a></li><li><a href="#snowey">Picking on Snowey</a></li></ul></div>
+        <div class="span-2 footer__col"><h3>Work</h3><ul><li><a href="#desk">Desk duty</a></li><li><a href="#pilot">Fighter pilot</a></li><li><a href="#snowey">Picking on Snowey</a></li></ul></div>
         <div class="span-2 footer__col"><h3>Photos</h3><ul><li><a href="#photos">All photos</a></li></ul></div>
         <div class="span-2 footer__col"><h3>Page</h3><ul><li><a href="#top">Back to top</a></li></ul></div>
       </div>
@@ -325,5 +350,6 @@
 <script type="module" src="js/viewer.js"></script>
 <script type="module" src="js/animate.js"></script>
 <script type="module" src="js/snowey.js"></script>
+<script type="module" src="js/pilot.js"></script>
 </body>
 </html>

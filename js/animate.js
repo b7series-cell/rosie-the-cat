@@ -3,7 +3,7 @@ const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 if (!reduce && 'IntersectionObserver' in window) {
   const groups = [
     ...document.querySelectorAll('main .section-head, .closing__cta'),
-    ...document.querySelectorAll('.rows, .snowey__steps, .snowey__film'),
+    ...document.querySelectorAll('.rows, .snowey__steps, .snowey__film, .pilot__film'),
     ...document.querySelectorAll('main .grid:has(> a.pic)'),
   ];
   const items = [];
