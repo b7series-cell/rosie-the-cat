@@ -24,10 +24,10 @@ if (!reduce && 'IntersectionObserver' in window) {
   setTimeout(() => items.forEach(el => { if (!el.classList.contains('is-in')) { const r = el.getBoundingClientRect(); if (r.top < innerHeight) el.classList.add('is-in'); } }), 2500);
 
   // hero parallax: the photo drifts down a little as you scroll, never past the 8% zoom margin
-  const pic = document.querySelector('.hero__stage > picture');
+  const pics = document.querySelectorAll('.hero__stage > :is(picture, .hero__film)'), pic = pics[0];
   if (pic) {
     let ticking = false;
-    const run = () => { ticking = false; const max = pic.offsetHeight * 0.035; pic.style.setProperty('--py', Math.min(scrollY * 0.1, max).toFixed(1) + 'px'); };
+    const run = () => { ticking = false; const max = pic.offsetHeight * 0.035; const py = Math.min(scrollY * 0.1, max).toFixed(1) + 'px'; pics.forEach(el => el.style.setProperty('--py', py)); };
     addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(run); } }, { passive: true });
   }
 

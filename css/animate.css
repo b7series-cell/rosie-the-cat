@@ -3,7 +3,7 @@
 @media (prefers-reduced-motion: no-preference) {
   /* hero photo: a slow settle on load, then a gentle parallax as you scroll (--py from animate.js) */
   .hero__stage { overflow: hidden; }
-  .hero__stage > picture { transform: translate3d(0, var(--py, 0px), 0) scale(1.08); will-change: transform;
+  .hero__stage > :is(picture, .hero__film) { transform: translate3d(0, var(--py, 0px), 0) scale(1.08); will-change: transform;
     animation: rv-settle 1.8s cubic-bezier(.22, 1, .36, 1) both; }
   @keyframes rv-settle { from { transform: translate3d(0, var(--py, 0px), 0) scale(1.2); filter: saturate(.6) brightness(1.06); } }
 

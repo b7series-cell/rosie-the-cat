@@ -1,7 +1,7 @@
 // Pilot and squad films: each plays muted on a loop while on screen; Play/Pause and Sound buttons.
 // Under reduced motion they wait for a press.
 const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
-document.querySelectorAll('.pilot__film').forEach(fig => {
+document.querySelectorAll('.pilot__film, .hero__stage[data-film]').forEach(fig => {
   const v = fig.querySelector('video'), play = fig.querySelector('.pilot__play'), snd = fig.querySelector('.pilot__sound');
   let wanted = !reduce, onScreen = false;
   const sync = () => {
